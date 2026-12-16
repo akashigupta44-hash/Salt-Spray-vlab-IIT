@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#673d7a"><title>Salt Spray Test | Virtual Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="lab-container">
+  <header class="lab-header"><h1>SALT SPRAY TESTING OF MATERIALS</h1><p>Virtual Corrosion Testing Laboratory</p></header>
+
+  <section id="materialSelection" class="material-selection" aria-labelledby="materialSelectionTitle">
+    <h2 id="materialSelectionTitle">Select a specimen material</h2>
+    <p>Choose one material for this test. All three chamber specimens will use the selected material and the existing salt spray conditions.</p>
+    <div class="material-options">
+      <button type="button" class="material-option" data-material="Mild Steel (Uncoated)" aria-pressed="false"><svg viewBox="0 0 100 52" aria-hidden="true"><rect x="6" y="8" width="88" height="36" fill="#c5ccce" stroke="#3b4d54" stroke-width="3"/><path d="M11 15h78M11 37h78" stroke="#edf0ef" stroke-width="3"/><circle cx="26" cy="27" r="2" fill="#7b8587"/></svg><strong>Mild Steel</strong><span>Uncoated · clean metallic surface</span><small>Base metal without a protective coating.</small></button>
+      <button type="button" class="material-option" data-material="Galvanized Steel (Zinc Coated)" aria-pressed="false"><svg viewBox="0 0 100 52" aria-hidden="true"><rect x="6" y="8" width="88" height="36" fill="#b8cbd0" stroke="#3b4d54" stroke-width="3"/><path d="M11 15h78M11 37h78" stroke="#e7f4f5" stroke-width="3"/><path d="M17 24h66" stroke="#839da3" stroke-width="2"/></svg><strong>Galvanized Steel</strong><span>Zinc coated · silver-grey finish</span><small>Zinc coating provides sacrificial protection to the steel.</small></button>
+      <button type="button" class="material-option" data-material="Painted Steel" aria-pressed="false"><svg viewBox="0 0 100 52" aria-hidden="true"><rect x="6" y="8" width="88" height="36" fill="#416b8c" stroke="#283e50" stroke-width="3"/><path d="M11 15h78M11 37h78" stroke="#80a4bf" stroke-width="3"/></svg><strong>Painted Steel</strong><span>Paint coating · smooth blue finish</span><small>Paint forms a barrier between steel and the environment.</small></button>
+      <button type="button" class="material-option" data-material="Nickel-Coated Steel" aria-pressed="false"><svg viewBox="0 0 100 52" aria-hidden="true"><rect x="6" y="8" width="88" height="36" fill="#d2d4c8" stroke="#3b4d54" stroke-width="3"/><path d="M11 15h78M11 37h78" stroke="#faf9e9" stroke-width="3"/><path d="M16 25h68" stroke="#a3a894" stroke-width="2"/></svg><strong>Nickel-Coated Steel</strong><span>Nickel coating · bright metallic finish</span><small>Nickel layer acts as a corrosion barrier while intact.</small></button>
+    </div>
+    <div class="material-selection-footer"><strong id="selectedMaterialSummary">Select a material to continue.</strong><button id="startMaterialExperiment" type="button" disabled>START EXPERIMENT</button></div>
+  </section>
+
+  <section class="top-controls" aria-label="Primary chamber controls">
+    <div class="control-box power-control"><button id="powerBtn" class="power-btn" type="button" disabled>POWER OFF</button></div>
+    <div class="control-box pressure-control"><div class="gauge-wrap"><img src="assets/barometer.svg" alt="Barometer gauge" class="top-gauge"><i class="gauge-needle" id="gaugeNeedle"></i></div><div class="pressure-setting"><label for="barometer">Barometer setting</label><input id="barometer" type="range" min="0" max="2" value="0" step="0.1" disabled><div><span>0</span><span>1</span><span>2 kg/cm²</span></div><strong id="barometerValue">0.0 kg/cm² · 0.00 MPa</strong><div id="pressureActual" class="pressure-actual">Initial barometer setting · atomizing pressure is set separately</div></div></div>
+    <div class="control-box temperature-control"><label for="temperature">Chamber Temperature</label><input id="temperature" type="range" min="25" max="50" value="25" disabled><div class="range-values"><span>25°C</span><strong id="temperatureValue">25°C</strong><span>50°C</span></div></div>
+  </section>
+
+  <section class="experiment-area">
+    <aside class="left-panel">
+      <div class="reading-card"><h3>Exposure Timer</h3><div class="digital-display"><span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span></div><small>HH : MM : SS</small></div>
+      <div class="reading-card"><h3>Test Status</h3><span id="testStatus" class="status-indicator">NOT STARTED</span></div>
+      <div class="panel-figure"><img src="assets/indicator-control-panel.svg" alt="Machine water indicator, temperature displays, operation, spray, timer and defog controls"><div class="panel-lights"><i id="lightChamber"></i><i id="lightPump"></i><i id="lightSeal"></i></div><div class="panel-temp" id="panelTemp">24° / 25°</div><div class="panel-time" id="panelTime">00:10</div></div>
+      <div class="panel-switches"><button id="operationSwitch" type="button" disabled>OPERATION OFF</button><button id="spraySwitch" type="button" disabled>SPRAY OFF</button><button id="timerSwitch" type="button" disabled>TIMER OFF</button><button id="defogSwitch" type="button" disabled>DEFOG OFF</button></div>
+      <div class="reading-card set-temperature"><h3>Live chamber / saturator</h3><strong id="currentTemperature">25 °C</strong></div>
+    </aside>
+
+    <div class="apparatus-area" id="apparatusArea">
+      <div class="apparatus-heading">INTERACTIVE SALT SPRAY CHAMBER</div>
+      <div class="chamber-scene" id="chamberScene" aria-label="Salt spray chamber interactive apparatus">
+        <img class="chamber-art" src="assets/salt-spray-chamber.svg" alt="Salt spray chamber with transparent lid, internal brackets, spray tower and drainage">
+        <div id="chamberMaterialLabel" class="chamber-material-label" hidden></div>
+        <div class="lid-flap" id="lidFlap" aria-hidden="true"><span>CHAMBER LID</span></div>
+        <div class="water-level" id="waterLevel" aria-hidden="true"></div><div class="solution-flow" id="solutionFlow" aria-hidden="true"></div>
+        <div class="mist" id="saltMist" aria-hidden="true"></div>
+        <div class="scene-brackets" id="sceneBrackets" aria-hidden="true"></div><div class="scene-samples" id="sceneSamples" aria-hidden="true"></div>
+        <img class="scene-tower" id="sceneTower" src="assets/spray-tower.svg" alt="Spray tower">
+        <button class="scene-target" id="sceneTarget" type="button" aria-label="Current equipment drop target"></button>
+        <div class="scene-label" id="sceneLabel">Complete each operation to prepare the chamber</div>
+        <button id="solutionDrainTarget" class="solution-drain-target" type="button" hidden>OPEN SOLUTION DRAIN</button>
+      </div>
+
+      <div class="post-workspace" id="postWorkspace" hidden>
+        <section class="inspection-table-area" id="inspectionTableArea"><h3>Specimen inspection table</h3><p>Move each specimen here for post-test handling.</p><div class="inspection-table-surface" id="inspectionSpecimens" aria-label="Specimen inspection table"></div>
+          <div class="magnifier-view" id="inspectionMagnifier" hidden><strong id="magnifierTitle">Magnified specimen view</strong><svg viewBox="0 0 240 110" role="img" aria-label="Magnified metal coupon surface"><rect x="22" y="14" width="196" height="82" rx="5" fill="#c3cbcc" stroke="#56636a" stroke-width="3"/><path d="M35 30h170M35 78h170" stroke="#e3e7e7" stroke-width="3"/><circle cx="82" cy="53" r="4" fill="#94704c"/><circle cx="147" cy="68" r="3" fill="#94704c"/><circle cx="173" cy="42" r="2" fill="#f4f4ef"/></svg><span>Illustrative close-up. Record only the observations you select.</span></div>
+        </section>
+        <section class="specimen-care-area" id="specimenCareArea" hidden><h3>Rinse and dry area</h3><div class="clean-water-caddy"><img src="assets/water-reservoir.svg" alt="Clean water for gentle rinsing"><span>Clean water · gentle rinse</span></div><div class="care-zones"><div class="care-zone" id="rinseZone" tabindex="0"><strong>Rinse area</strong><span>Drag a specimen here</span><div id="rinseSpecimens"></div></div><div class="care-zone" id="dryZone" tabindex="0"><strong>Drying area</strong><span>Drag each rinsed specimen here</span><div id="drySpecimens"></div></div></div></section>
+      </div>
+
+      <div class="equipment-area">
+        <div class="equipment-heading"><strong>Equipment and materials</strong><span>Drag an item to the highlighted target, or tap an item then the target.</span></div>
+        <div class="toolbox" id="toolbox"></div>
+        <div class="action-controls" id="actionControls"></div>
+      </div>
+    </div>
+
+    <aside class="right-panel"><div class="instruction-box">
+      <h2>Instructions</h2><div class="step-counter">STEP <span id="currentStep">1</span> / <span id="totalSteps">25</span></div>
+      <div class="progress-track"><span id="progressBar"></span></div><div class="progress-count"><span id="completedCount">0 completed</span><span>25 steps</span></div>
+      <h3 id="stepTitle">Power ON</h3><p id="instructionText"></p>
+      <details class="instruction-details"><summary>Required action and expected result</summary><div class="action-description"><strong>Required action</strong><span id="requiredAction"></span></div><div class="action-description expected"><strong>Expected result</strong><span id="expectedResult"></span></div></details>
+      <div class="instruction-controls"><button id="previousBtn" type="button" disabled>← PREVIOUS</button><button id="nextBtn" class="next-arrow" type="button" disabled>NEXT STEP&nbsp; ➜</button></div>
+    </div></aside>
+  </section>
+
+  <section class="bottom-controls"><div class="bottom-control-group"><label for="exposureDuration">Exposure duration</label><select id="exposureDuration" disabled><option value="10">10 seconds · demo</option><option value="30">30 seconds · demo</option><option value="60">1 minute · demo</option><option value="300">5 minutes</option></select></div><div class="bottom-control-group"><button id="resetBtn" type="button">RESET EXPERIMENT</button></div></section>
+  <section id="experimentalReadings" class="experimental-readings" aria-label="Illustrative experimental data and analysis">
+    <p class="simulation-note">Illustrative simulation readings · simulated exposure time is accelerated; the selected real countdown duration is shown separately.</p>
+    <div class="reading-charts">
+      <section class="reading-chart"><h2>Corrosion Area vs Exposure Time</h2><canvas id="corrosionChart" aria-label="Corrosion area by simulated exposure time"></canvas></section>
+      <section class="reading-chart"><h2>Chamber Temperature vs Exposure Time</h2><canvas id="temperatureChart" aria-label="Chamber temperature by simulated exposure time"></canvas></section>
+    </div>
+    <div class="reading-sections">
+      <section class="data-section"><h2>1. Formula Table</h2><h3>Corrosion Percentage</h3><p>Corrosion Area (%) = (Rust Affected Area / Total Exposed Area) × 100</p><p><b>Rust affected area:</b> surface area showing rust, in cm². <b>Total exposed area:</b> specimen area exposed to spray, in cm².</p><p><b>Example:</b> Total exposed area = 100 cm²; rust affected area = 18 cm². Corrosion Percentage = (18/100) × 100 = 18%.</p></section>
+      <section class="data-section"><h2>2. Provided Data Table</h2><div class="table-scroll"><table class="data-table"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><th>Experiment</th><td>Neutral Salt Spray (NSS) Test</td></tr><tr><th>Salt Concentration</th><td>5% NaCl</td></tr><tr><th>Chamber Temperature</th><td>35°C</td></tr><tr><th>Solution pH</th><td>6.5–7.2</td></tr><tr><th>Exposure Duration</th><td>96 hours (simulated)</td></tr><tr><th>Specimen</th><td id="selectedProvidedMaterial">Not selected</td></tr></tbody></table></div></section>
+      <section class="data-section"><h2>3. Observation Table</h2><div class="table-scroll"><table id="simObservationTable" class="data-table"><thead><tr><th>Exposure Time</th><th>Temperature</th><th>pH</th><th>Salt Collection Rate</th><th>Corrosion Area</th></tr></thead><tbody></tbody></table></div></section>
+      <section class="data-section"><h2>4. Calculation Table</h2><p>Total exposed area: 100 cm²</p><div class="table-scroll"><table id="simCalculationTable" class="data-table"><thead><tr><th>Exposure Time</th><th>Total Exposed Area (cm²)</th><th>Rust Affected Area (cm²)</th><th>Calculated Corrosion (%)</th></tr></thead><tbody></tbody></table></div></section>
+    </div>
+  </section>
+  <section class="observation-table-area below-observations" id="observationTableArea" hidden><h3>Saved experimental observations</h3><div class="table-scroll"><table id="observationResultsTable"></table></div><p>Observations are user-recorded. The simulator does not assign pass or fail.</p></section>
+  <section id="resultsScreen" class="results-screen" hidden><h2>Salt Spray Test · Results and Observations</h2><p><strong>Experiment status:</strong> <span id="resultsCompletion">Observation records saved · final shutdown pending</span></p><div id="resultsSummary"></div>
+    <section id="simulatedResultsView" class="simulated-results-view" hidden aria-label="Completed simulation results">
+      <p class="simulation-note">Illustrative simulated results. These are not actual laboratory measurements.</p>
+      <section class="data-section"><h2>Objective and Experimental Parameters</h2><p id="simulationObjective">Objective: Observe how simulated neutral salt spray exposure affects the selected specimen over time.</p><div class="table-scroll"><table class="data-table"><tbody><tr><th>Experiment</th><td>Neutral Salt Spray (NSS) Test</td></tr><tr><th>Specimen</th><td id="finalReportMaterial">Not selected</td></tr><tr><th>Salt concentration</th><td>5% NaCl</td></tr><tr><th>Chamber temperature</th><td>35°C</td></tr><tr><th>Exposure duration</th><td>96 simulated hours</td></tr><tr><th>Readings</th><td>Illustrative simulation readings; not actual laboratory measurements</td></tr></tbody></table></div></section>
+      <section class="data-section"><h2>Final Specimen Observation</h2><p>Neutral Salt Spray (NSS) · 96 hours · 5% NaCl · chamber temperature 35°C</p><div class="specimen-comparison">
+        <figure><figcaption>Initial specimen · unexposed mild steel</figcaption><svg viewBox="0 0 320 150" role="img" aria-label="Illustrative clean mild steel specimen before exposure"><rect x="25" y="28" width="270" height="94" rx="4" fill="#bbc4c8" stroke="#47545b" stroke-width="4"/><path d="M38 43h244M38 107h244" stroke="#e8edef" stroke-width="4"/><circle cx="53" cy="74" r="4" fill="#7e898d"/><circle cx="267" cy="74" r="4" fill="#7e898d"/></svg></figure>
+        <figure><figcaption>After exposure · illustrative corrosion</figcaption><svg viewBox="0 0 320 150" role="img" aria-label="Illustrative mild steel specimen after 96 simulated hours with corrosion"><rect x="25" y="28" width="270" height="94" rx="4" fill="#b8bcb8" stroke="#47545b" stroke-width="4"/><path d="M38 43h244M38 107h244" stroke="#dddeda" stroke-width="4"/><g fill="#895536"><path d="M65 60q10-12 18 1t-8 9q-15 7-10-10"/><circle cx="118" cy="87" r="9"/><path d="M148 51q13-6 15 8t-13 8q-10-4-2-16"/><circle cx="193" cy="91" r="12"/><path d="M226 58q13-12 21 2t-13 11q-15-1-8-13"/><circle cx="263" cy="82" r="7"/></g><g fill="#b77946"><circle cx="76" cy="87" r="5"/><circle cx="158" cy="88" r="4"/><circle cx="238" cy="92" r="5"/></g></svg></figure>
+      </div><p class="chart-note">Specimen illustrations are computer generated and do not represent a photograph or automated image measurement.</p></section>
+      <section class="data-section"><h2>Result Interpretation</h2><p id="simulationInterpretation"></p></section>
+      <section class="data-section"><h2>Experiment Conclusion</h2><p id="simulationConclusion"></p></section>
+      <div class="results-actions"><button id="downloadSimulationPdfBtn" type="button">Download PDF Report</button><button id="downloadSimulationCsvBtn" type="button">Download CSV Readings</button><button id="printSimulationReportBtn" type="button">Print Report</button><button id="backFromSimulationResultsBtn" type="button">Back to Experiment</button><button id="resetFromSimulationResultsBtn" type="button">Reset Experiment</button></div>
+    </section>
+    <nav class="results-tabs" role="tablist" aria-label="Results sections"><button type="button" role="tab" data-results-tab="observations" aria-selected="true">Observations</button><button type="button" role="tab" data-results-tab="charts" aria-selected="false">Charts</button><button type="button" role="tab" data-results-tab="images" aria-selected="false">Specimen Images</button><button type="button" role="tab" data-results-tab="report" aria-selected="false">Final Report</button></nav>
+    <section class="results-tab-panel" id="resultsObservations" role="tabpanel"><h3>Experimental Parameters</h3><div class="table-scroll"><table id="parametersTable"></table></div><h3>Specimen Details</h3><div class="table-scroll"><table id="specimenDetailsTable"></table></div><h3>Visual Observation Table</h3><div class="table-scroll"><table id="visualObservationsTable"></table></div><h3>Final Results Summary</h3><div class="table-scroll"><table id="finalResultsTable"></table></div></section>
+    <section class="results-tab-panel" id="resultsCharts" role="tabpanel" hidden><h3>GRAPHICAL ANALYSIS OF EXPERIMENTAL RESULTS</h3><div id="chartExperimentSummary" class="chart-summary"></div><div class="chart-grid"><section><h4>Corrosion Rating of Different Specimens</h4><p>Student-entered scale: 0 no visible corrosion, 1 very slight, 2 slight, 3 moderate, 4 severe, 5 very severe. Simulation-defined and not an ASTM rating.</p><div id="ratingChart" class="chart-area"></div></section><section><h4>Percentage of Surface Affected</h4><div id="surfaceChart" class="chart-area"></div></section><section><h4>Corrosion Rating vs Exposure Time</h4><p id="timeSeriesMessage" class="chart-note">Time-based corrosion analysis requires observations at multiple exposure intervals. Enter measured readings below; no interval values are generated.</p><form id="timeSeriesForm" class="time-series-form"><label>Exposure time (hours)<input id="timeSeriesHours" type="number" min="0" step="0.1" required></label><label>Specimen<select id="timeSeriesSpecimen"></select></label><label>Recorded rating (0–5)<input id="timeSeriesRating" type="number" min="0" max="5" step="1" required></label><button type="submit">ADD RECORDED INTERVAL</button></form><div id="timeSeriesChart" class="chart-area"></div></section><section><h4>Distribution of Specimen Surface Conditions</h4><p class="chart-note">Counts specimens in each recorded condition category; this is not percentage of surface area affected.</p><div id="conditionChart" class="chart-area"></div></section></div></section>
+    <section class="results-tab-panel" id="resultsImages" role="tabpanel" hidden><h3>Before and after specimen comparison</h3><label for="imageSpecimenSelect">Specimen</label> <select id="imageSpecimenSelect"></select><p id="imageSpecimenInfo"></p><div class="specimen-comparison"><figure><figcaption>Initial specimen · illustrative</figcaption><svg viewBox="0 0 240 120" role="img" aria-label="Illustrative unexposed metal specimen"><rect x="20" y="18" width="200" height="84" rx="5" fill="#c6cdce" stroke="#56636a" stroke-width="3"/><path d="M32 33h176M32 87h176" stroke="#e6e9e9" stroke-width="3"/></svg></figure><figure><figcaption>After exposure · illustrative simulation</figcaption><svg id="afterSpecimenImage" viewBox="0 0 240 120" role="img" aria-label="Illustrative specimen view based on selected user observations"><rect x="20" y="18" width="200" height="84" rx="5" fill="#c6cdce" stroke="#56636a" stroke-width="3"/><path d="M32 33h176M32 87h176" stroke="#e6e9e9" stroke-width="3"/><g id="afterSurfaceMarks"></g></svg></figure></div><p>Illustrative computer graphic, not a photograph or image-analysis result.</p></section>
+    <section class="results-tab-panel" id="resultsReport" role="tabpanel" hidden><h3>Laboratory Report</h3><div id="reportParameters"></div><h4>Aim</h4><p>To observe and record the effect of neutral salt spray exposure on the selected specimens.</p><h4>Procedure summary</h4><p>Prepare 5% NaCl solution, fill the chamber and required water supplies, set the selected operating conditions, expose specimens for the timer duration, stop and defog the chamber, rinse gently, dry and inspect the specimens, then clean and shut down the equipment.</p><h4>Observation tables</h4><div class="table-scroll"><table id="reportObservationTable"></table></div><h4>Charts</h4><div id="reportChartSummary"></div><h4>Before / after comparison</h4><div id="reportImageSummary"></div><h4>Conclusion</h4><textarea id="studentConclusion" class="conclusion-input" aria-label="Student conclusion"></textarea><p class="suggested-conclusion">Suggested wording: The salt spray test was performed using a 5% sodium chloride solution. After the specified exposure period, the specimens were inspected for rust formation, discoloration, blistering and coating deterioration. The observations were recorded to compare the corrosion behaviour of the tested materials.</p><p>Acceptance criteria depend on the applicable test method and product specification. No automatic pass/fail decision is made.</p></section>
+    <div class="results-actions"><button id="viewResultsBtn" type="button">View Results</button><button id="downloadReportBtn" type="button">Download Report</button><button id="backToExperimentBtn" type="button">Back to Experiment</button><button id="restartExperimentBtn" type="button">Restart Experiment</button></div>
+  </section>
+  <section id="finalDataSections" class="final-data-sections" hidden aria-label="Experimental data and calculations">
+    <div class="final-data-top">
+      <section class="data-section"><h2>1. Formulas</h2><div class="formula-list">
+        <div class="formula-item"><div class="formula-equation">Corrosion Area (%) = <span class="fraction"><span>Corroded area (cm²)</span><span>Total exposed area (cm²)</span></span> × 100</div><p>Area affected is the student-recorded corroded area divided by the total exposed specimen area.</p></div>
+        <div class="formula-item"><div class="formula-equation">Weight Loss (%) = <span class="fraction"><span>Initial weight − Final weight</span><span>Initial weight</span></span> × 100</div><p>Enter both weights in grams. No result is shown until the required values are entered.</p></div>
+        <div class="formula-item"><div class="formula-equation">CR (mm/year) = <span class="fraction"><span>87.6 × Weight loss (mg)</span><span>Density (g/cm³) × Area (cm²) × Time (hours)</span></span></div><p>Weight loss is converted from grams to milligrams. Use corrosion rate only with measured weights and verified density and exposed area.</p></div>
+      </div></section>
+      <section class="data-section"><h2>2. Provided Data</h2><div class="table-scroll"><table class="data-table"><tbody id="providedParameters"></tbody></table></div><h3>Specimen dimensions and verified density</h3><p>Enter dimensions in centimetres and density in g/cm³. The listed geometric area is 2(lw + lt + wt); adjust dimensions if a surface is masked.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Specimen</th><th>Material</th><th>Length (cm)</th><th>Width (cm)</th><th>Thickness (cm)</th><th>Density (g/cm³)</th><th>Total area (cm²)</th></tr></thead><tbody id="providedSpecimens"></tbody></table></div></section>
+    </div>
+    <section class="data-section"><h2>3. Observation Table</h2><div class="table-scroll"><table class="data-table"><thead><tr><th>S.No.</th><th>Specimen ID</th><th>Material</th><th>Initial Weight (g)</th><th>Final Weight (g)</th><th>Corroded Area (%)</th><th>Visual Observation</th></tr></thead><tbody id="studentObservationRows"></tbody></table></div></section>
+    <section class="data-section"><h2>4. Calculation Table</h2><div class="table-scroll"><table class="data-table"><thead><tr><th>S.No.</th><th>Specimen ID</th><th>Weight Loss (g)</th><th>Weight Loss (%)</th><th>Corrosion Area (%)</th><th>Corrosion Rate (mm/year)</th></tr></thead><tbody id="calculationRows"></tbody></table></div><p>Missing or unverified inputs are shown as instructions, not as zero results.</p></section>
+  </section>
+  <dialog id="experimentCompleteDialog" class="completion-dialog"><h2>EXPERIMENT COMPLETED</h2><p>The 96-hour simulated salt spray experiment is complete. Final readings are illustrative simulation data.</p><button id="closeCompletionDialog" type="button">VIEW RESULTS</button></dialog>
+  <footer class="lab-footer">Salt Spray Testing of Materials · Virtual Laboratory</footer>
+</main>
+<div id="arrowIndicator" class="arrow-indicator" aria-hidden="true"><svg viewBox="0 0 70 85"><path d="M20 5 H50 V43 H65 L35 80 L5 43 H20 Z" fill="#ff1111" stroke="#111" stroke-width="3"/></svg></div>
+<script src="script.js"></script>
+<script src="post-experiment.js"></script>
+<script src="results-module.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="experimental-readings.js"></script>
+</body></html>

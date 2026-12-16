@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">Salt spray test chamber</title><desc id="desc">Industrial rectangular corrosion test chamber with a hinged transparent lid, test brackets, a central spray tower and drain.</desc>
+<g stroke="#283744" stroke-width="5" stroke-linejoin="round">
+<path fill="#687781" d="M92 424h751v35H92zM140 459h42v72h-42zm615 0h42v72h-42z"/>
+<path fill="#dce2e5" d="M90 145 160 93h682l-58 52z"/><path fill="#b8c4ca" d="M90 145h694v279H90z"/><path fill="#9eabb1" d="m784 145 58-52v279l-58 52z"/>
+<path fill="#eff3f4" d="M121 174h619v209H121z"/><path fill="#d0dade" d="M121 383h619l-33 25H102z"/>
+<path fill="#eef7f8" fill-opacity=".48" d="M90 145 150 53h700l-8 40-58 52z"/><path fill="none" stroke="#57717b" d="M90 145 150 53h700l-8 40M125 149l52-73h636"/>
+<path fill="#d6e0e3" d="M105 128 158 91l8 9-54 39z"/><path fill="#d6e0e3" d="M826 91h24v22h-24z"/>
+<path fill="#87979f" d="M121 158h620v17H121z"/><path fill="#263944" d="M469 165h32v12h-32z"/>
+<path fill="#97a8ae" d="M155 216h542v10H155zm0 43h542v10H155zm0 43h542v10H155zm0 43h542v10H155z"/>
+<path fill="#d7e0e3" d="M162 218h7v131h-7zm527 0h7v131h-7z"/>
+<path fill="#667780" d="M444 185h30v140h-30z"/><path fill="#344c57" d="M431 178h56v18h-56z"/><path fill="#4ca6ac" d="M418 175h82v10h-82z"/>
+<path fill="#83949c" d="M712 158h41v265h-41z"/><path fill="#687982" d="M729 217h17v52h-17z"/>
+<path fill="#3c5863" d="M260 399h390v10H260z"/><path fill="#94a4aa" d="M290 408v14h-8v-14zm120 0v14h-8v-14zm120 0v14h-8v-14zm100 0v14h-8v-14z"/>
+<path fill="#a7b5bb" d="M720 398h50v20h-50z"/>
+</g>
+<text x="441" y="129" fill="#304653" font-family="Arial" font-size="18" font-weight="700">SALT SPRAY CHAMBER</text><text x="320" y="446" fill="#304653" font-family="Arial" font-size="15">DRAINAGE / WATER SEAL CHANNEL</text>
+<g id="interactive-parts" fill="transparent" stroke="none"><rect id="chamber-lid" x="80" y="35" width="790" height="115"/><rect id="water-fill-inlet" x="702" y="154" width="62" height="80"/><rect id="specimen-placement-area" x="145" y="205" width="565" height="166"/><rect id="bracket-positions" x="145" y="210" width="565" height="158"/><rect id="spray-tower-position" x="405" y="160" width="105" height="190"/><rect id="drainage-channel" x="250" y="390" width="420" height="40"/></g>
+</svg>

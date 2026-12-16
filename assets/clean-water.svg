@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" role="img" aria-labelledby="title">
+  <title id="title">Clean water in a laboratory beaker</title>
+  <path d="M79 24h102M91 26v32l-34 94a20 20 0 0 0 19 27h108a20 20 0 0 0 19-27l-34-94V26" fill="#f7fbfc" stroke="#344b55" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M70 133h120l15 22a12 12 0 0 1-12 16H77a12 12 0 0 1-12-16z" fill="#64c6dc"/>
+  <path d="M78 126h103M89 109h16m-12-18h12" fill="none" stroke="#4b8796" stroke-width="5"/>
+  <path d="M106 143q14-10 27 0t27 0" fill="none" stroke="#e6fbff" stroke-width="4" stroke-linecap="round"/>
+  <text x="130" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#233943">CLEAN WATER</text>
+</svg>
