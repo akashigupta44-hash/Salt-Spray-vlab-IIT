@@ -83,13 +83,16 @@ body{font-size:18px!important}
     margin: 0;
     padding: 0 8px 10px;
     border: 7px solid var(--purple);
-    border-top-width: 48px;
+    border-top-width: 7px;
   }
 
   .lab-header {
-    top: -48px;
-    left: 0;
-    right: 0;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: calc(100% + 16px);
+    margin: 0 -8px 10px;
     height: 48px;
     padding: 4px 8px;
   }
